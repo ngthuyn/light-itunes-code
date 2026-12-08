@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+@import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
 :root {
   --background: #211318;
   --foreground: #f5e8eb;

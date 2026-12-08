@@ -1,3 +1,4 @@
+
 import type {
   Claim,
   Stats,
@@ -5,6 +6,10 @@ import type {
 } from "@/types";
 
 const API = process.env.NEXT_PUBLIC_API!;
+
+// ======================================================
+// GET STATS
+// ======================================================
 
 export async function getStats(): Promise<Stats> {
   const res = await fetch(`${API}?action=stats`, {
@@ -18,6 +23,10 @@ export async function getStats(): Promise<Stats> {
   return await res.json();
 }
 
+// ======================================================
+// GET CLAIMS
+// ======================================================
+
 export async function getClaims(): Promise<Claim[]> {
   const res = await fetch(`${API}?action=claims`, {
     cache: "no-store",
@@ -29,6 +38,10 @@ export async function getClaims(): Promise<Claim[]> {
 
   return await res.json();
 }
+
+// ======================================================
+// ADMIN LOGIN
+// ======================================================
 
 export async function login(password: string) {
   const res = await fetch(
@@ -42,15 +55,17 @@ export async function login(password: string) {
   return await res.json();
 }
 
+// ======================================================
+// CLAIM CODE
+// ======================================================
+
 export async function claimCode(
   fandom: string
 ): Promise<ClaimResponse> {
   const normalizedFandom = fandom.trim();
 
   const res = await fetch(
-    `${API}?action=claim&fandom=${encodeURIComponent(
-      normalizedFandom
-    )}`,
+    `${API}?action=claim&fandom=${encodeURIComponent(normalizedFandom)}`,
     {
       cache: "no-store",
     }
@@ -58,6 +73,25 @@ export async function claimCode(
 
   if (!res.ok) {
     throw new Error("Không thể nhận code.");
+  }
+
+  return await res.json();
+}
+
+// ======================================================
+// CONFIRM COPY
+// ======================================================
+
+export async function confirmCopy(token: string) {
+  const res = await fetch(
+    `${API}?action=confirmCopy&token=${encodeURIComponent(token)}`,
+    {
+      cache: "no-store",
+    }
+  );
+
+  if (!res.ok) {
+    throw new Error("Không thể xác nhận copy code.");
   }
 
   return await res.json();

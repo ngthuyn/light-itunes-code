@@ -8,7 +8,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Vết Thương - lighT",
+  title: "TRAPPER - lighT",
   description: "Support lighT's new song",
 };
 

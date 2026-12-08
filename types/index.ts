@@ -10,10 +10,17 @@ export interface Stats {
   total: number;
   claimed: number;
   remaining: number;
+  pending?: number;
 }
-
 export interface ClaimResponse {
   success: boolean;
   code?: string;
+  message?: string;
+}
+export interface ClaimResponse {
+  success: boolean;
+  code?: string;
+  token?: string;
+  expiresAt?: string;
   message?: string;
 }

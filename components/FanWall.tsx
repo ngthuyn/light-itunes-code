@@ -1,6 +1,6 @@
+
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { getClaims } from "@/lib/api";
 import type { Claim } from "@/types";
@@ -12,7 +12,6 @@ export default function FanWall() {
   async function loadFans() {
     try {
       const data = await getClaims();
-
       setFans([...data].reverse());
     } catch (err) {
       console.error("load fan wall error:", err);
@@ -24,12 +23,8 @@ export default function FanWall() {
   useEffect(() => {
     loadFans();
 
-    // Auto refresh every 5 seconds
-    const timer = setInterval(() => {
-      loadFans();
-    }, 5000);
+    const timer = setInterval(loadFans, 5000);
 
-    // Update immediately after local claim
     const handleClaimSuccess = () => {
       loadFans();
     };
@@ -38,11 +33,7 @@ export default function FanWall() {
 
     return () => {
       clearInterval(timer);
-
-      window.removeEventListener(
-        "claim-success",
-        handleClaimSuccess
-      );
+      window.removeEventListener("claim-success", handleClaimSuccess);
     };
   }, []);
 
@@ -74,7 +65,6 @@ export default function FanWall() {
         {!loading && fans.length === 0 && (
           <div className="py-10 text-center text-[#927b81]">
             <p className="text-2xl">💗</p>
-
             <p className="mt-2 text-sm">
               Hãy là người đầu tiên redeem code!
             </p>
@@ -105,15 +95,18 @@ export default function FanWall() {
                   đã redeem code!
                 </p>
 
+                {/* TRAPPER TEXT */}
                 <p className="mt-3 text-[#d1b8be]">
                   Mong bạn sẽ yêu thích{" "}
-                  <Image
-                    src="/vet_thuong.png"
-                    alt="Vết Thương"
-                    width={90}
-                    height={24}
-                    className="inline-block h-auto w-[90px] align-middle object-contain"
-                  />{" "}
+                  <span
+                    className="relative top-[1px] inline-block align-baseline text-[15px] leading-none tracking-wide text-[#e5d9cc]"
+                    style={{
+                      fontFamily: "'Rye', serif",
+                      textShadow: "1px 1px 0px #332b25",
+                    }}
+                  >
+                    TRAPPER
+                  </span>{" "}
                   thật nhiều!
                 </p>
 
