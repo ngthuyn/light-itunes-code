@@ -235,7 +235,7 @@ export default function ClaimForm() {
               {loading
                 ? "Đang lấy code..."
                 : code && !copied
-                ? "Vui lòng copy code trước"
+                ? "Bấm vào mục 'Copy Code' để hệ thống ghi nhận"
                 : "Nhận iTunes Code"}
             </button>
 
